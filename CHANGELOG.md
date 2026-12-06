@@ -1,3 +1,9 @@
+## [0.11.3](https://github.com/mrtaler/window-todo/compare/v0.11.2...v0.11.3) (2026-12-06)
+
+### Bug Fixes
+
+* close a question on the user's answer instead of restating the decision as new items ([266e8ae](https://github.com/mrtaler/window-todo/commit/266e8ae461ba50d9365a7df12a379b28b2a4abac))
+
 ## [0.11.2](https://github.com/mrtaler/window-todo/compare/v0.11.1...v0.11.2) (2026-11-13)
 
 ### Bug Fixes
