@@ -196,6 +196,20 @@ export const describeWindow = (list: WindowList): string => {
     .join('\n')
 }
 
+// The list as a window tool call answers it: the open items in display order, then how many done
+// items it leaves out. A long-lived window holds hundreds of done items, and printing them made
+// every call cost thousands of tokens.
+export const describeOpenWindow = (list: WindowList): string => {
+  if (list.items.length === 0) return 'The window list is empty.'
+  const open = displayOrder(list).filter(item => !item.isDone)
+  const doneCount = list.items.length - open.length
+  const lines = open.map(item => `${item.id} [open] ${item.title}${item.due !== undefined ? ` (come back on ${item.due})` : ''}`)
+  if (open.length === 0) lines.push('No open items.')
+  if (doneCount > 0) lines.push(`${doneCount} done ${doneCount === 1 ? 'item' : 'items'} not shown.`)
+
+  return lines.join('\n')
+}
+
 // A stored value is used only when it has the list's shape; anything else counts as no list.
 export const parseStoredWindow = (value: unknown): WindowList | null => {
   if (typeof value !== 'object' || value === null) return null

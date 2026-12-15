@@ -40,7 +40,7 @@ test('the window tool adds, skips and closes items with the same ids as /todo', 
   await callTool($, { op: 'add', kind: 'T', title: 'Wire the store' })
   expect(await callTool($, { op: 'skip', ids: ['F1'] })).toContain('Moved down: F1.\nT1 [open] Wire the store\nF1 [open]')
   expect(await callTool($, { op: 'done', ids: ['T1', 'X9'] })).toBe(
-    'Closed: T1. Not in the list: X9.\nF1 [open] Upload bypasses the toggle\nT1 [done] Wire the store',
+    'Closed: T1. Not in the list: X9.\nF1 [open] Upload bypasses the toggle\n1 done item not shown.',
   )
   expect(logs).toEqual([])
 })

@@ -29,7 +29,7 @@ import type { TreeLine, TreeOptions } from '../shared/tree'
 import {
   addItem,
   closeItems,
-  describeWindow,
+  describeOpenWindow,
   hasOpenQuestion,
   KIND_NAMES,
   parseKind,
@@ -646,7 +646,7 @@ function scheduleObservation($: EngineInterface, turn: ObserverTurn): void {
   })
 }
 
-// Answers one call of the window tool: the change it asked for, then the list as it is now.
+// Answers one call of the window tool: the change it asked for, then the open items as they are now.
 async function answerWindowCall($: EngineInterface, input: unknown, agentId: string | undefined): Promise<string> {
   if (agentId !== undefined) return 'Error: the window list belongs to the main conversation; a subagent cannot change it.'
   const parsed = parseWindowInput(input)
@@ -698,7 +698,7 @@ async function answerWindowCall($: EngineInterface, input: unknown, agentId: str
   }
   await refreshStatus($)
 
-  return [reply, describeWindow(await currentWindow($))].filter(part => part !== '').join('\n')
+  return [reply, describeOpenWindow(await currentWindow($))].filter(part => part !== '').join('\n')
 }
 
 export const register: Register = (on, options) => {

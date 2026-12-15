@@ -53,8 +53,8 @@ Three ways fill the window list:
 
 - **The observer.** After each answered main-loop turn a small model (`haiku`) reads the turn and
   the list, then closes, skips and adds items. «F1 can wait» in your message moves F1 down.
-- **The `window` tool.** Claude adds, closes, skips and prunes items itself; every call answers the list
-  as it is now.
+- **The `window` tool.** Claude adds, closes, skips and prunes items itself; every call answers the open
+  items as they are now and the number of done ones, which the pane still shows struck through.
 - **The command.** `/todo add <T|F|Q|W> <title>`, `/todo done <ids>`, `/todo skip <ids>`, `/todo prune` (removes the closed items).
 
 **Come-back dates.** An item may carry the day to come back on, mostly a `W` that waits on a

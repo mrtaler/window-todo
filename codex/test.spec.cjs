@@ -82,6 +82,14 @@ test('parallel MCP processes keep all items and never issue duplicate IDs', asyn
   assert.equal(list.issued.T, 24)
 })
 
+test('the window tool answers the open items and counts the done ones', async t => {
+  const f = fixture(t)
+  await call('window', { sessionId: 'one', op: 'add', kind: 'F', title: 'First' }, f)
+  await call('window', { sessionId: 'one', op: 'add', kind: 'T', title: 'Second' }, f)
+  assert.equal(await call('window', { sessionId: 'one', op: 'done', ids: ['F1'] }, f), 'Changed: F1.\nT1 [open] Second\n1 done item not shown.')
+  assert.equal(await call('window', { sessionId: 'one', op: 'show' }, f), 'T1 [open] Second\n1 done item not shown.')
+})
+
 test('close, skip and prune survive restart, preserve counters and isolate sessions', async t => {
   const f = fixture(t)
   await call('window', { sessionId: 'one', op: 'add', kind: 'F', title: 'First' }, f)
