@@ -1,3 +1,9 @@
+## [0.11.4](https://github.com/mrtaler/window-todo/compare/v0.11.3...v0.11.4) (2026-12-15)
+
+### Bug Fixes
+
+* answer a window tool call with the open items and the number of done ones ([1216086](https://github.com/mrtaler/window-todo/commit/1216086b955ac19bbe932af6bd91abcde7ac106d))
+
 ## [0.11.3](https://github.com/mrtaler/window-todo/compare/v0.11.2...v0.11.3) (2026-12-06)
 
 ### Bug Fixes
