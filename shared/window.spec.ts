@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addItem, closeItems, describeWindow, displayOrder, dueItems, emptyWindow, hasOpenQuestion, nearestDue, normaliseId, parseStoredWindow, pruneDone, setDue, skipItems, windowLines, windowStatus, } from './window';
+import { addItem, closeItems, describeOpenWindow, describeWindow, displayOrder, dueItems, emptyWindow, hasOpenQuestion, nearestDue, normaliseId, parseStoredWindow, pruneDone, setDue, skipItems, windowLines, windowStatus, } from './window';
 import type { WindowKind, WindowList } from './window';
 // Adds items in order and fails the test on a refused add.
 const withItems = (entries: Array<[
@@ -97,6 +97,14 @@ test('describeWindow lists open items first with their state', () => {
     const list = closeItems(withItems([['T', 'a'], ['W', 'b']]), ['T1']).list;
     assert.equal(describeWindow(list), 'W1 [open] b\nT1 [done] a');
     assert.equal(describeWindow(emptyWindow()), 'The window list is empty.');
+});
+test('describeOpenWindow lists the open items and counts the done ones', () => {
+    const list = closeItems(withItems([['T', 'a'], ['W', 'b'], ['F', 'c']]), ['T1', 'F1']).list;
+    assert.equal(describeOpenWindow(list), 'W1 [open] b\n2 done items not shown.');
+    assert.equal(describeOpenWindow(closeItems(list, ['W1']).list), 'No open items.\n3 done items not shown.');
+    assert.equal(describeOpenWindow(closeItems(withItems([['T', 'a'], ['Q', 'b']]), ['T1']).list), 'Q1 [open] b\n1 done item not shown.');
+    assert.equal(describeOpenWindow(withItems([['T', 'a']])), 'T1 [open] a');
+    assert.equal(describeOpenWindow(emptyWindow()), 'The window list is empty.');
 });
 test('a stored value of another shape is not a list', () => {
     assert.equal(parseStoredWindow(undefined), null);

@@ -1,7 +1,7 @@
 const store = require('./state.cjs')
 const { parsePlanInput, applyPlanOp, PLAN_INPUT_SCHEMA, PLAN_TOOL_DESCRIPTION } = require('../shared/plan-tool.js')
 const { parseWindowInput, readDue, WINDOW_INPUT_SCHEMA, WINDOW_TOOL_DESCRIPTION } = require('../shared/window-tool.js')
-const { addItem, closeItems, skipItems, pruneDone, setDue, describeWindow } = require('../shared/window.js')
+const { addItem, closeItems, skipItems, pruneDone, setDue, describeOpenWindow } = require('../shared/window.js')
 const { localDay } = require('../shared/due.js')
 
 const sessionProperty = { type: 'string', description: 'Current Codex thread ID. Required unless the launcher supplies WINDOW_TODO_SESSION. Always use the same ID for this conversation.' }
@@ -28,7 +28,7 @@ async function call(name, args, options = {}) {
     }, dir)
     return out.result
   }
-  if (args.op === 'show') return describeWindow(store.read(sessionId, dir).window)
+  if (args.op === 'show') return describeOpenWindow(store.read(sessionId, dir).window)
   const parsed = parseWindowInput(args)
   if (parsed.error) throw new Error(parsed.error)
   // A written day is read against the local date of this call.
@@ -48,7 +48,7 @@ async function call(name, args, options = {}) {
     }
     return text
   }, dir)
-  return `${out.result}\n${describeWindow(out.state.window)}`
+  return `${out.result}\n${describeOpenWindow(out.state.window)}`
 }
 
 module.exports = { tools, call }

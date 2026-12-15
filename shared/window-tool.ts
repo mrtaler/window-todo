@@ -8,7 +8,7 @@ export const WINDOW_TOOL_SHORT_NAME = 'window'
 export const WINDOW_TOOL_DESCRIPTION = [
   "Keep this window's list of open items, shown under the plan in the user's pane.",
   `Kinds: ${WINDOW_KINDS.map(kind => `${kind} ${KIND_NAMES[kind]}`).join(', ')}.`,
-  'op "add" with "kind" and a one-line "title" adds an item and answers its id; op "done" with "ids" closes items; op "skip" with "ids" moves items to the bottom with the same ids; op "prune" removes the done items (ids are still never reused). Every call answers the list as it is now.',
+  'op "add" with "kind" and a one-line "title" adds an item and answers its id; op "done" with "ids" closes items; op "skip" with "ids" moves items to the bottom with the same ids; op "prune" removes the done items (ids are still never reused). Every call answers the open items as they are now and how many done items it leaves out.',
   `An item may carry "due", the day to come back on (${DUE_FORMS}), mostly for a W item: give it on op "add", or set it later with op "due" and "ids" ("due":"clear" removes it). Set a day only when the user names one.`,
   'Any question you end a reply on that waits for the user goes in as a Q item.',
 ].join(' ')
